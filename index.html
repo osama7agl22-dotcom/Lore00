@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>لور</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0b0b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=El+Messiri:wght@700&display=swap">
+<style>:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px 18px;background:radial-gradient(circle at 50% 12%,#2a2315,transparent 58%),#0a0b0b;color:#f4efe3;font:400 17px/1.8 Almarai,Tahoma,sans-serif}
+main{width:min(420px,100%)}img{display:block;width:104px;height:104px;margin:0 auto 18px}h1{font:700 30px/1.4 "El Messiri",Almarai,sans-serif;text-align:center;margin:0 0 8px}p{margin:0 0 14px;color:#c6c0b2}.c{text-align:center}
+label{display:block;font-weight:700;margin:14px 0 6px}input,textarea,button{width:100%;font:inherit;border:0;border-radius:16px;padding:12px 16px;min-height:56px}input,textarea{background:#1b1c1b;color:inherit}textarea{direction:ltr;font:14px/1.6 monospace;height:150px;resize:none;word-break:break-all}
+button{background:#dcb25c;color:#17120a;font-weight:800;font-size:19px;margin-top:16px;cursor:pointer}button:disabled{opacity:.6}.t{background:none;color:#dcb25c;font-size:16px;min-height:46px;margin:2px 0 0;padding:4px}:focus-visible{outline:3px solid #ffe9b8;outline-offset:2px}#e{color:#ff9d92;min-height:31px;margin:12px 0 0}</style></head><body><main>
+<img src="icon-192.png" alt=""><h1 id="h">لحظة</h1>
+<form id="f" hidden><p class="c" id="d"></p><label for="a">كلمة السر</label><input id="a" type="password" autocomplete="current-password" required><div id="z" hidden><label for="b">اكتبها مرة ثانية</label><input id="b" type="password" autocomplete="new-password"></div><button type="button" class="t" id="s">أظهر الكلمة</button><p id="e" role="alert"></p><button id="g">افتح</button></form>
+<section id="o" hidden><p>انسخ هذا السطر كامل وأرسله لكلود. السطر ما يكشف كلمتك، بس كلمتك نفسها لا ترسلها لأحد.</p><textarea id="l" readonly aria-label="السطر اللي ترسله"></textarea><button id="y">انسخ السطر</button><p style="margin-top:14px">احفظ كلمتك في مكان آمن. لو نسيتها ما أحد يقدر يرجعها.</p></section>
+</main><script src="key.js"></script><script>
+(async()=>{const $=i=>document.getElementById(i),b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()),K=LoreKey;
+if(!('serviceWorker'in navigator)||!self.DecompressionStream||!crypto.subtle){$('h').textContent='المتصفح ما يدعم الموقع';return}
+let k=null,off=false;const ask=new URLSearchParams(location.search).has('new');
+if(!ask)try{const r=await fetch('k.json',{cache:'no-cache'});if(r.ok)k=await r.json();else if(r.status!==404)off=true}catch{off=true}
+if(off){$('h').textContent='ما فيه اتصال';return}
+const go=async()=>{await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});const r=await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(y=>{navigator.serviceWorker.addEventListener('controllerchange',y,{once:true});setTimeout(y,6000)});
+await new Promise(y=>{const c=new MessageChannel;c.port1.onmessage=y;r.active.postMessage('reset',[c.port2]);setTimeout(y,1500)});navigator.storage?.persist?.();location.replace('./')};
+const test=async p=>K.unseal(p,await(await fetch('d.bin',{cache:'no-cache'})).arrayBuffer());
+if(k){const p=await K.get().catch(()=>null);if(p&&!sessionStorage.getItem('t')){try{await test(p);sessionStorage.setItem('t',1);return go()}catch{await K.del().catch(()=>{})}}}
+$('f').hidden=false;$('h').textContent=k?'الموقع مقفول':'اختر كلمة السر';$('d').textContent=k?'اكتب كلمة السر مرة وحدة، وجوالك يتذكرها.':'اختر أربع كلمات أو أكثر ما لها علاقة ببعض، وما تستخدمها في مكان ثاني.';$('z').hidden=!!k;$('b').required=!k;$('g').textContent=k?'افتح':'جهز السطر';if(!k)$('a').autocomplete='new-password';
+$('s').onclick=()=>{const t=$('a').type==='password'?'text':'password';$('a').type=$('b').type=t;$('s').textContent=t==='text'?'اخف الكلمة':'أظهر الكلمة'};
+$('f').onsubmit=async ev=>{ev.preventDefault();const w=$('a').value,G=$('g'),t=G.textContent;$('e').textContent='';
+if(!k){if(w.trim().length<16)return $('e').textContent='قصيرة. خلها 16 حرف أو أكثر.';if(w!==$('b').value)return $('e').textContent='الكلمتين مو متطابقة.'}
+G.disabled=true;G.textContent='لحظة';await new Promise(y=>setTimeout(y,40));try{
+if(k){const u=un(k.w),a=await K.pass(w,u.slice(0,16),'decrypt');let d;try{d=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(16,28)},a,u.slice(93))}catch{$('e').textContent='كلمة السر غلط.';return}
+const p=await crypto.subtle.importKey('pkcs8',d,K.C,false,['deriveBits']);await test(p);await K.put(p);sessionStorage.setItem('t',1);G.textContent='يفتح الحين';await go();return}
+const x=await crypto.subtle.generateKey(K.C,true,['deriveBits']),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),a=await K.pass(w,salt,'encrypt'),pub=new Uint8Array(await crypto.subtle.exportKey('raw',x.publicKey)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},a,await crypto.subtle.exportKey('pkcs8',x.privateKey)));
+$('l').value='LORE1.'+b64(new Uint8Array([...salt,...iv,...pub,...c]));$('a').value=$('b').value='';$('f').hidden=true;$('o').hidden=false;$('h').textContent='السطر جاهز'}
+catch(q){$('e').textContent='صار خطأ. تأكد من الاتصال وجرب مرة ثانية.'}finally{G.disabled=false;G.textContent=t}};
+$('y').onclick=async()=>{try{await navigator.clipboard.writeText($('l').value)}catch{$('l').select();document.execCommand('copy')}$('y').textContent='انتسخ'}})();
+</script></body></html>
