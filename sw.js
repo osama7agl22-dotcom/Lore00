@@ -1,4 +1,4 @@
-const V='7b58d01b8e',C='lk-'+V;importScripts('key.js');
+const V='d58ca99b54',C='lk-'+V;importScripts('key.js');
 const SH=['./','key.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'],base=new URL('./',self.location).pathname;
 const T={html:'text/html;charset=utf-8',js:'text/javascript;charset=utf-8',json:'application/json;charset=utf-8',svg:'image/svg+xml;charset=utf-8'};
 let memo;
