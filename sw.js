@@ -1,4 +1,4 @@
-const V='ed9cf1f57d',C='lk-'+V;importScripts('key.js');
+const V='793cd0c88a',C='lk-'+V;importScripts('key.js');
 const SH=['./','key.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'],base=new URL('./',self.location).pathname;
 const T={html:'text/html;charset=utf-8',js:'text/javascript;charset=utf-8',json:'application/json;charset=utf-8',svg:'image/svg+xml;charset=utf-8'};
 let memo;
@@ -12,6 +12,7 @@ if(u.origin!==location.origin||!u.pathname.startsWith(base))return;
 let p=decodeURIComponent(u.pathname.slice(base.length));if(/(^|\/)sw\.js$|^(k\.json|d\.bin)$/.test(p))return;
 if(!p||p.endsWith('/'))p+='index.html';
 e.respondWith((async()=>{const f=u.searchParams.has('new')?null:await files();
+if(f&&e.request.mode==='navigate'&&e.request.destination==='document'){if(p!=='index.html')return Response.redirect(base,302);p='shell.html'}
 if(f&&p in f)return new Response(f[p],{headers:{'Content-Type':T[p.split('.').pop()]||'text/plain;charset=utf-8'}});
 const nav=e.request.mode==='navigate',c=await caches.open(C),key=nav?'./':p;
 if(nav&&p!=='index.html')return Response.redirect(base,302);
